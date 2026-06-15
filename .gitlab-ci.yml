@@ -1,0 +1,16 @@
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  script:
+    - echo "Build Output" > build.txt
+  artifacts:
+    paths:
+      - build.txt
+
+deploy:
+  stage: deploy
+  script:
+    - cat build.txt
